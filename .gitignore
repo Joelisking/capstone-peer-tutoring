@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# Office lock files
+~$*
+
+# Local secrets and Firebase credentials
+.env
+.env.*
+*serviceAccount*.json
+*-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.key
+
+# Logs and tooling
+node_modules/
+firebase-debug.log
+firestore-debug.log

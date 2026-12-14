@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function roleOf(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.role;
+    }
+    function isTutor() { return signedIn() && roleOf(request.auth.uid) == 'tutor'; }
+    function isTutee() { return signedIn() && roleOf(request.auth.uid) == 'tutee'; }
+
+    // users: role is assigned by an administrator in the console, never by the client.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.get('role', 'none') == 'none';
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.get('role', 'none') == resource.data.get('role', 'none');
+      allow delete: if false;
+    }
+
+    // courses: read only; seeded in the console
+    match /courses/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // slots: one document per slot, status carries the session lifecycle
+    // status: open -> pending -> confirmed -> completed (decline returns to open)
+    match /slots/{id} {
+      allow read: if signedIn();
+
+      // ROLE GATE 1: only tutors can publish slots, and only as themselves
+      allow create: if isTutor()
+                    && request.resource.data.tutor_uid == request.auth.uid
+                    && request.resource.data.status == 'open';
+
+      allow update: if
+        // Tutee requests an open slot. The status check in the same write
+        // blocks double booking: a second request sees 'pending' and fails.
+        (isTutee()
+          && resource.data.status == 'open'
+          && request.resource.data.status == 'pending'
+          && request.resource.data.requested_by_uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'requested_by_uid', 'topic_note']))
+        ||
+        // ROLE GATE 2: only the slot's own tutor can accept, decline or complete
+        (isTutor()
+          && resource.data.tutor_uid == request.auth.uid
+          && (
+            (resource.data.status == 'pending' && request.resource.data.status == 'confirmed')
+            || (resource.data.status == 'pending' && request.resource.data.status == 'open'
+                && request.resource.data.requested_by_uid == '')
+            || (resource.data.status == 'confirmed' && request.resource.data.status == 'completed')
+          )
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'requested_by_uid', 'topic_note', 'tutor_notes']));
+
+      allow delete: if isTutor() && resource.data.tutor_uid == request.auth.uid
+                    && resource.data.status == 'open';
+    }
+
+    // Week 9 marketplace rules, kept unchanged
+    match /requests/{requestId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.created_by ==
+           /databases/$(database)/documents/users/$(request.auth.uid);
+      allow update, delete: if request.auth != null
+        && resource.data.created_by ==
+           /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+  }
+}

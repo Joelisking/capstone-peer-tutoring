@@ -1,0 +1,28 @@
+{
+  "project": "week09-marketplace-adukwarteng",
+  "database": "(default)",
+  "captured": "2026-11-30 21:25 America/Indianapolis, read from the Firebase console",
+  "note": "Collection requests is a Week 9 collection and is not part of this app. One users document (id redacted) is a Week 9 account with no role; its email is omitted here.",
+  "slots": {
+    "7J9zD0zEsCF9trkkx2fW": {"course_code": "MA261", "start_time": "2026-12-04 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "7MsDHTyxnmtHxtJxFcif": {"course_code": "CS240", "start_time": "2026-12-02 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "EmHJn2OTwS5whaGAd0WF": {"course_code": "CS180", "start_time": "2026-12-03 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "F61GqgX2YokY3YsqutXr": {"course_code": "CS240", "requested_by_uid": "9stY1cObosQKkJRTmns2NHVY95Q2", "start_time": "2026-12-01 00:00 UTC-5", "status": "completed", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "PyA1Ysz7wfAUoHRK4Zht": {"course_code": "CS240", "start_time": "2026-12-04 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "QGt6WjnT6dtZAHFUgEY8": {"course_code": "CS240", "start_time": "2026-12-05 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "SStHyoKJfuy6NEiCa2Ax": {"course_code": "CS240", "start_time": "2026-12-10 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "X4eagodXDM2nqKmAUZOR": {"course_code": "CS240", "start_time": "2026-12-03 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "YpZxP1ZInl8Ex1WHfleo": {"course_code": "CS240", "duration_min": 60, "requested_by_uid": "o7dieNt8iufrPuadCnOM8lH29x03", "start_time": "2026-11-30 01:00:07 UTC-5", "status": "confirmed", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "c6Pus2IdpIONpE2C5Q9l": {"course_code": "CS240", "start_time": "2026-12-07 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "ixHpYgYnyXdElGfrjCGl": {"course_code": "CS240", "start_time": "2026-12-08 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "lx4YIjPZOARNeAIr5xra": {"course_code": "CS240", "start_time": "2026-12-06 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "rauWGZ2PbbJZx6Y2owcr": {"course_code": "CS240", "start_time": "2026-12-09 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"},
+    "vx88UQcCUVYTv6hDQEDD": {"course_code": "CS240", "start_time": "2026-12-11 00:00 UTC-5", "status": "open", "tutor_uid": "JwUlOzxLyqhSWX80spttmTTctIO2"}
+  },
+  "users": {
+    "JwUlOzxLyqhSWX80spttmTTctIO2": {"email": "tutor1@test.com", "role": "tutor"},
+    "o7dieNt8iufrPuadCnOM8lH29x03": {"email": "tutee1@test.com", "role": "tutee"},
+    "9stY1cObosQKkJRTmns2NHVY95Q2": {"email": "tutee2@test.com", "role": "tutee"},
+    "REDACTED_WEEK9_UID": {"note": "Week 9 account, no role"}
+  }
+}
