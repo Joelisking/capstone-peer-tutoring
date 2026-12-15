@@ -4,6 +4,8 @@ CS 590 Low-Code/No-Code Rapid Prototyping, final project. Individual project by 
 
 A tutor publishes open time slots. A tutee requests one. The tutor accepts or declines, and later marks the session complete. Built with FlutterFlow, Firebase Authentication and Cloud Firestore. All data is synthetic.
 
+Repository: https://github.com/Joelisking/capstone-peer-tutoring
+
 ## 1. How to try the app (start here)
 
 The app link and the shared test password are in the Brightspace submission comment. They are not stored in this repository.
@@ -20,7 +22,7 @@ If a slot you need is no longer open, ask the project owner to set its status ba
 
 ## 2. Main flow (about 3 minutes)
 
-1. Sign in as `tutor1`. You land on the Tutor page. Tap **Publish a slot**, enter a course code (for example CS240) and a start time, submit. A confirmation message appears and the slot is listed under Open slots.
+1. Sign in as `tutor1`. You land on the Tutor page. Tap **Publish a slot**, enter a course code (for example CS240) and tap **Publish slot**, then choose a date and time in the picker. The app returns to the Tutor page and the slot is listed under Open slots.
 2. Sign out, sign in as `tutee1`. Tutees see the slot list. The home list shows open slots, soonest first, 10 per page. Use the course dropdown to filter by CS180, CS240 or MA261, or choose All courses; a course with no open slots shows an empty message. Tap the **+** button on a slot. A confirmation message appears and the row leaves the list.
 3. Sign out, sign in as `tutor1`. The Tutor page opens. The request is under Pending requests. Tap **Accept**, then **Complete**. Or tap **Decline** to return the slot to open.
 4. Role check: the home screen differs by role. A tutor lands on the Tutor page and sees no slot list; a tutee sees the list. The security rules enforce the same limits even if the screens were bypassed. Denied writes show no error in the app, so confirm in the Firestore console.
